@@ -17,7 +17,7 @@ A small Android application demonstrating a basic custom dialog built with **Kot
 - Android Gradle Plugin 9.3.1
 - Gradle 9.5.0 (Gradle Wrapper)
 - JDK 17
-- Compile SDK 37; minimum SDK 24
+- Compile SDK 36 (Android 16); minimum SDK 24
 
 ## Project structure
 
@@ -48,7 +48,7 @@ A small Android application demonstrating a basic custom dialog built with **Kot
 
 ## Run locally
 
-1. Install Android Studio with Android SDK Platform 37 and JDK 17.
+1. Install Android Studio with Android SDK Platform 36 and JDK 17.
 2. Clone this repository and open its root folder in Android Studio.
 3. Allow Gradle to sync and install any requested SDK components.
 4. Select an emulator or connected Android device and run the `app` configuration.
