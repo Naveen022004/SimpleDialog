@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import com.example.simpledialog.ui.theme.SimpleDialogTheme
 
@@ -55,7 +56,7 @@ fun SimpleDialogScreen() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Basic Dialog Demo - CSE226") }
+                title = { Text(stringResource(R.string.screen_title)) }
             )
         }
     ) { innerPadding ->
@@ -66,7 +67,7 @@ fun SimpleDialogScreen() {
             contentAlignment = Alignment.Center
         ) {
             Button(onClick = { isDialogOpen = true }) {
-                Text("Open Basic Dialog")
+                Text(stringResource(R.string.open_dialog))
             }
 
             if (isDialogOpen) {
@@ -83,7 +84,7 @@ fun SimpleDialogScreen() {
                             verticalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = "Simple Dialog",
+                                text = stringResource(R.string.dialog_title),
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -92,7 +93,7 @@ fun SimpleDialogScreen() {
                             Spacer(modifier = Modifier.height(12.dp))
 
                             Text(
-                                text = "This is a basic raw Dialog component in Jetpack Compose without predefined slots.",
+                                text = stringResource(R.string.dialog_message),
                                 style = MaterialTheme.typography.bodyMedium,
                                 textAlign = TextAlign.Center,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -104,7 +105,7 @@ fun SimpleDialogScreen() {
                                 onClick = { isDialogOpen = false },
                                 modifier = Modifier.align(Alignment.End)
                             ) {
-                                Text("Close")
+                                Text(stringResource(R.string.close_dialog))
                             }
                         }
                     }
