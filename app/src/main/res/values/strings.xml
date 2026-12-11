@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">SimpleDialog</string>
+    <string name="screen_title">Basic Dialog Demo - CSE226</string>
+    <string name="open_dialog">Open Basic Dialog</string>
+    <string name="dialog_title">Simple Dialog</string>
+    <string name="dialog_message">This is a basic raw Dialog component in Jetpack Compose without predefined slots.</string>
+    <string name="close_dialog">Close</string>
 </resources>
