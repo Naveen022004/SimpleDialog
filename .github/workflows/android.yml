@@ -85,6 +85,10 @@ jobs:
         with:
           packages: platform-tools
 
+      - name: Install required Android SDK packages
+        run: |
+          sdkmanager --install "platforms;android-37" "build-tools;37.0.0"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
