@@ -37,8 +37,7 @@ jobs:
           packages: platform-tools
 
       - name: Install required Android SDK packages
-        run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -73,6 +72,8 @@ jobs:
   ui-tests:
     name: Compose UI tests on emulator
     runs-on: ubuntu-latest
+    env:
+      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -92,8 +93,7 @@ jobs:
           packages: platform-tools
 
       - name: Install required Android SDK packages
-        run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -104,6 +104,8 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
           script: ./gradlew --no-daemon connectedDebugAndroidTest
 
       - name: Upload instrumented test reports
