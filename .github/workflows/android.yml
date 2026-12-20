@@ -72,8 +72,6 @@ jobs:
   ui-tests:
     name: Compose UI tests on emulator
     runs-on: ubuntu-latest
-    env:
-      ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -101,10 +99,10 @@ jobs:
       - name: Run instrumented tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 34
           arch: x86_64
           target: google_apis
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -no-snapshot -wipe-data -camera-back none
           disable-animations: true
           script: ./gradlew --no-daemon connectedDebugAndroidTest
 
