@@ -20,6 +20,10 @@ class SimpleDialogUiTest {
 
         composeRule.onNodeWithText("Open Basic Dialog").performClick()
         composeRule.onNodeWithText("Simple Dialog").assertIsDisplayed()
+        composeRule.onNodeWithText(
+            "This is a basic dialog built with the Jetpack Compose Dialog component."
+        ).assertIsDisplayed()
+        composeRule.onNodeWithText("Close").assertIsDisplayed()
 
         composeRule.onNodeWithText("Close").performClick()
         composeRule.onAllNodesWithText("Simple Dialog").assertCountEquals(0)
